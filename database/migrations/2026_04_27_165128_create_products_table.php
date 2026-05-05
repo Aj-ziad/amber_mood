@@ -13,6 +13,18 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('category_id')->nullable()->constrained()->nullOnDelete();
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->string('vendor')->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('price', 10, 2);
+            $table->decimal('compare_at_price', 10, 2)->nullable();
+            $table->integer('stock')->default(10);
+            $table->string('product_type')->nullable();
+            $table->json('tags')->nullable();
+            $table->bigInteger('shopify_id')->nullable()->unique();
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }
